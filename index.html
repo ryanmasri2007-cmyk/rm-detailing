@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>R&M Detailing | Mobile Auto Detailing</title>
+  <meta name="description" content="R&M Detailing provides premium mobile car detailing—interior deep cleans, exterior washes, paint correction, and ceramic coating." />
+
+  <!-- Tailwind (CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { brand: { 50:'#eef7ff', 100:'#d9ecff', 200:'#b9ddff', 300:'#86c6ff', 400:'#4aa6ff', 500:'#1f87ff', 600:'#0e6ae6', 700:'#0b53b4', 800:'#0d468f', 900:'#0e3b73' } },
+          fontFamily: { sans: ['ui-sans-serif','system-ui','-apple-system','Segoe UI','Roboto','Helvetica Neue','Arial'] },
+          boxShadow: { soft: '0 8px 30px rgba(0,0,0,0.08)' }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    .glass { background: rgba(255,255,255,0.8); backdrop-filter: blur(10px); }
+  </style>
+</head>
+<body class="bg-slate-950 text-white font-sans">
+
+  <!-- Top Announcement Bar -->
+  <div class="bg-brand-700 text-center text-sm py-2 px-4">
+    🎉 Thanksgiving Week Special: 10% off Interior + Exterior Packages • Use code <strong>TURKEY10</strong>
+  </div>
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-50 glass border-b border-white/10">
+    <nav class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <a href="#home" class="flex items-center gap-2">
+        <div class="w-9 h-9 rounded-xl bg-brand-500 grid place-items-center font-bold">RM</div>
+        <div class="leading-tight">
+          <div class="font-semibold">R&M Detailing</div>
+          <div class="text-xs text-slate-600">Mobile Auto Detailing</div>
+        </div>
+      </a>
+      <button id="menuBtn" class="md:hidden p-2 rounded-lg hover:bg-white/10" aria-label="Open menu">
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" x2="21" y1="6" y2="6"/><line x1="3" x2="21" y1="12" y2="12"/><line x1="3" x2="21" y1="18" y2="18"/></svg>
+      </button>
+      <ul id="menu" class="hidden md:flex items-center gap-6 text-sm text-slate-200">
+        <li><a class="hover:text-white" href="#services">Services</a></li>
+        <li><a class="hover:text-white" href="#pricing">Pricing</a></li>
+        <li><a class="hover:text-white" href="#gallery">Gallery</a></li>
+        <li><a class="hover:text-white" href="#reviews">Reviews</a></li>
+        <li><a class="hover:text-white" href="#faq">FAQ</a></li>
+        <li><a class="hover:text-white" href="#contact">Contact</a></li>
+        <li>
+          <a href="#contact" class="bg-white text-slate-950 px-4 py-2 rounded-xl font-semibold shadow-soft hover:bg-slate-100">Book Now</a>
+        </li>
+      </ul>
+    </nav>
+    <!-- Mobile menu -->
+    <div id="mobileMenu" class="md:hidden hidden border-t border-white/10">
+      <ul class="max-w-6xl mx-auto px-4 py-3 flex flex-col gap-3 text-sm text-slate-200">
+        <li><a class="hover:text-white" href="#services">Services</a></li>
+        <li><a class="hover:text-white" href="#pricing">Pricing</a></li>
+        <li><a class="hover:text-white" href="#gallery">Gallery</a></li>
+        <li><a class="hover:text-white" href="#reviews">Reviews</a></li>
+        <li><a class="hover:text-white" href="#faq">FAQ</a></li>
+        <li><a class="hover:text-white" href="#contact">Contact</a></li>
+        <li><a href="#contact" class="bg-white text-slate-950 px-4 py-2 rounded-xl font-semibold w-fit">Book Now</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="home" class="relative overflow-hidden">
+    <div class="absolute inset-0">
+      <div class="absolute inset-0 bg-gradient-to-b from-slate-950 via-slate-950/70 to-slate-950"></div>
+      <!-- Background image placeholder -->
+      <img alt="Shiny car" class="w-full h-full object-cover opacity-30" src="https://images.unsplash.com/photo-1542362567-b07e54358753?q=80&w=1600&auto=format&fit=crop" />
+    </div>
+    <div class="relative max-w-6xl mx-auto px-4 py-20 md:py-28 grid md:grid-cols-2 gap-10 items-center">
+      <div>
+        <p class="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-brand-200 bg-brand-900/50 px-3 py-1 rounded-full">Premium • Mobile • Insured</p>
+        <h1 class="mt-4 text-4xl md:text-5xl font-extrabold leading-tight">Make your car feel <span class="text-brand-300">brand new</span> again.</h1>
+        <p class="mt-4 text-slate-200 text-lg">We bring pro-level detailing to your driveway. Interior deep cleans, exterior washes, paint correction, and ceramic coatings—done right, every time.</p>
+        <div class="mt-7 flex flex-wrap gap-3">
+          <a href="#pricing" class="bg-brand-500 hover:bg-brand-400 text-white px-6 py-3 rounded-2xl font-semibold shadow-soft">See Packages</a>
+          <a href="#contact" class="bg-white/10 hover:bg-white/15 border border-white/20 px-6 py-3 rounded-2xl font-semibold">Get a Quote</a>
+        </div>
+        <div class="mt-7 grid grid-cols-3 gap-4 text-center">
+          <div class="bg-white/5 rounded-2xl p-4">
+            <div class="text-2xl font-bold">5★</div>
+            <div class="text-xs text-slate-300">Average rating</div>
+          </div>
+          <div class="bg-white/5 rounded-2xl p-4">
+            <div class="text-2xl font-bold">24–48h</div>
+            <div class="text-xs text-slate-300">Booking window</div>
+          </div>
+          <div class="bg-white/5 rounded-2xl p-4">
+            <div class="text-2xl font-bold">100%</div>
+            <div class="text-xs text-slate-300">Satisfaction goal</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white text-slate-950 rounded-3xl shadow-soft p-6 md:p-8">
+        <h2 class="text-xl font-bold">Instant Estimate</h2>
+        <p class="text-sm text-slate-600 mt-1">Pick a package and we’ll confirm by text within 30 minutes.</p>
+        <form id="estimateForm" class="mt-5 grid gap-3">
+          <label class="text-sm font-semibold">Vehicle type</label>
+          <select required name="vehicle" class="border rounded-xl p-3">
+            <option value="Sedan/Coupe">Sedan / Coupe</option>
+            <option value="SUV">SUV</option>
+            <option value="Truck">Truck</option>
+            <option value="Van">Van</option>
+          </select>
+
+          <label class="text-sm font-semibold mt-2">Package</label>
+          <select required name="package" class="border rounded-xl p-3">
+            <option value="Exterior Wash">Exterior Wash</option>
+            <option value="Interior Deep Clean">Interior Deep Clean</option>
+            <option value="Full Detail">Full Detail (Interior + Exterior)</option>
+            <option value="Paint Correction">Paint Correction</option>
+            <option value="Ceramic Coating">Ceramic Coating</option>
+          </select>
+
+          <label class="text-sm font-semibold mt-2">ZIP code</label>
+          <input required name="zip" pattern="\d{5}" placeholder="30318" class="border rounded-xl p-3" />
+
+          <label class="text-sm font-semibold mt-2">Phone</label>
+          <input required name="phone" placeholder="(770) 899‑7690" class="border rounded-xl p-3" />
+
+          <button class="mt-3 bg-slate-950 hover:bg-slate-800 text-white px-5 py-3 rounded-xl font-semibold">Text me the estimate</button>
+          <p id="estimateMsg" class="text-xs text-slate-600"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services" class="max-w-6xl mx-auto px-4 py-16">
+    <div class="flex items-end justify-between gap-6 flex-wrap">
+      <div>
+        <h2 class="text-3xl font-bold">Services</h2>
+        <p class="text-slate-300 mt-2">From quick refreshes to showroom-level restorations.</p>
+      </div>
+      <a href="#contact" class="text-brand-300 font-semibold hover:text-brand-200">Not sure what you need? Ask →</a>
+    </div>
+
+    <div class="mt-8 grid md:grid-cols-3 gap-5">
+      <div class="bg-white/5 border border-white/10 rounded-3xl p-6">
+        <h3 class="font-semibold text-xl">Exterior Wash</h3>
+        <p class="text-slate-300 mt-2">Foam bath, hand wash, wheel + tire detail, windows, and clean finish protection.</p>
+        <ul class="text-sm text-slate-200 mt-4 grid gap-2 list-disc list-inside">
+          <li>Pre-rinse + foam cannon</li>
+          <li>Safe two-bucket hand wash</li>
+          <li>Wheel faces + barrels</li>
+          <li>Spray sealant for gloss</li>
+        </ul>
+      </div>
+      <div class="bg-white/5 border border-white/10 rounded-3xl p-6">
+        <h3 class="font-semibold text-xl">Interior Deep Clean</h3>
+        <p class="text-slate-300 mt-2">Vacuum, steam, shampoo, stain removal, plastics, leather conditioning, and odor neutralizing.</p>
+        <ul class="text-sm text-slate-200 mt-4 grid gap-2 list-disc list-inside">
+          <li>Seats + carpets shampooed</li>
+          <li>Crevice + pet hair removal</li>
+          <li>Dashboard + trim restoration</li>
+          <li>Deodorize + protect</li>
+        </ul>
+      </div>
+      <div class="bg-white/5 border border-white/10 rounded-3xl p-6">
+        <h3 class="font-semibold text-xl">Full Detail</h3>
+        <p class="text-slate-300 mt-2">Complete inside-out transformation. Best value for most vehicles.</p>
+        <ul class="text-sm text-slate-200 mt-4 grid gap-2 list-disc list-inside">
+          <li>Everything in Exterior Wash</li>
+          <li>Everything in Interior Deep Clean</li>
+          <li>Trim dressing</li>
+          <li>Final gloss inspection</li>
+        </ul>
+      </div>
+      <div class="bg-white/5 border border-white/10 rounded-3xl p-6">
+        <h3 class="font-semibold text-xl">Paint Correction</h3>
+        <p class="text-slate-300 mt-2">Machine polish to remove swirls and revive clarity.</p>
+        <ul class="text-sm text-slate-200 mt-4 grid gap-2 list-disc list-inside">
+          <li>Decon wash + clay</li>
+          <li>1–2 stage correction</li>
+          <li>Gloss enhancement</li>
+        </ul>
+      </div>
+      <div class="bg-white/5 border border-white/10 rounded-3xl p-6">
+        <h3 class="font-semibold text-xl">Ceramic Coating</h3>
+        <p class="text-slate-300 mt-2">Long-lasting protection with insane shine and hydrophobicity.</p>
+        <ul class="text-sm text-slate-200 mt-4 grid gap-2 list-disc list-inside">
+          <li>2–5 year options</li>
+          <li>Paint correction included</li>
+          <li>Easy maintenance</li>
+        </ul>
+      </div>
+      <div class="bg-white/5 border border-white/10 rounded-3xl p-6">
+        <h3 class="font-semibold text-xl">Add‑ons</h3>
+        <p class="text-slate-300 mt-2">Customize your detail to fit your car’s needs.</p>
+        <div class="mt-4 flex flex-wrap gap-2 text-sm">
+          <span class="bg-white/10 px-3 py-1 rounded-full">Headlight restore</span>
+          <span class="bg-white/10 px-3 py-1 rounded-full">Engine bay clean</span>
+          <span class="bg-white/10 px-3 py-1 rounded-full">Pet hair removal</span>
+          <span class="bg-white/10 px-3 py-1 rounded-full">Ozone odor treatment</span>
+          <span class="bg-white/10 px-3 py-1 rounded-full">Wax upgrade</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="pricing" class="bg-slate-900/40 border-y border-white/5">
+    <div class="max-w-6xl mx-auto px-4 py-16">
+      <div class="text-center max-w-2xl mx-auto">
+        <h2 class="text-3xl font-bold">Simple pricing</h2>
+        <p class="text-slate-300 mt-2">Transparent packages. Final quote may vary slightly by vehicle condition.</p>
+      </div>
+
+      <div class="mt-10 grid md:grid-cols-3 gap-6">
+        <!-- Card -->
+        <div class="bg-white text-slate-950 rounded-3xl p-7 shadow-soft flex flex-col">
+          <h3 class="text-xl font-bold">Exterior Wash</h3>
+          <p class="text-sm text-slate-600 mt-1">Perfect maintenance clean.</p>
+          <div class="mt-5 text-4xl font-extrabold">$60<span class="text-base font-semibold text-slate-600">+</span></div>
+          <ul class="mt-5 text-sm grid gap-2">
+            <li>✅ Hand wash + dry</li>
+            <li>✅ Wheels & tires</li>
+            <li>✅ Windows</li>
+            <li>✅ Spray sealant</li>
+          </ul>
+          <a href="#contact" class="mt-6 bg-slate-950 hover:bg-slate-800 text-white text-center py-3 rounded-xl font-semibold">Book Exterior</a>
+        </div>
+
+        <div class="bg-brand-500 text-white rounded-3xl p-7 shadow-soft flex flex-col relative">
+          <div class="absolute -top-3 right-6 bg-white text-slate-950 text-xs font-bold px-3 py-1 rounded-full">Most popular</div>
+          <h3 class="text-xl font-bold">Full Detail</h3>
+          <p class="text-sm text-white/80 mt-1">Inside-out reset.</p>
+          <div class="mt-5 text-4xl font-extrabold">$150<span class="text-base font-semibold text-white/80">+</span></div>
+          <ul class="mt-5 text-sm grid gap-2">
+            <li>✅ Interior Deep Clean</li>
+            <li>✅ Exterior Wash</li>
+            <li>✅ Trim dressing</li>
+            <li>✅ 3–4 hour service</li>
+          </ul>
+          <a href="#contact" class="mt-6 bg-white hover:bg-slate-100 text-slate-950 text-center py-3 rounded-xl font-semibold">Book Full Detail</a>
+        </div>
+
+        <div class="bg-white text-slate-950 rounded-3xl p-7 shadow-soft flex flex-col">
+          <h3 class="text-xl font-bold">Interior Deep Clean</h3>
+          <p class="text-sm text-slate-600 mt-1">Stains, crumbs, odors—gone.</p>
+          <div class="mt-5 text-4xl font-extrabold">$120<span class="text-base font-semibold text-slate-600">+</span></div>
+          <ul class="mt-5 text-sm grid gap-2">
+            <li>✅ Seats + carpets shampooed</li>
+            <li>✅ Steam sanitize</li>
+            <li>✅ Leather condition</li>
+            <li>✅ Odor neutralize</li>
+          </ul>
+          <a href="#contact" class="mt-6 bg-slate-950 hover:bg-slate-800 text-white text-center py-3 rounded-xl font-semibold">Book Interior</a>
+        </div>
+
+        <!-- Monthly Subscription -->
+        <div class="bg-brand-700 text-white rounded-3xl p-7 shadow-soft flex flex-col">
+          <h3 class="text-xl font-bold">Monthly Subscription</h3>
+          <p class="text-sm text-white/80 mt-1">Keep your car clean all month long.</p>
+          <div class="mt-5 text-4xl font-extrabold">$99<span class="text-base font-semibold text-white/80">/mo</span></div>
+          <ul class="mt-5 text-sm grid gap-2">
+            <li>✅ 1 Full Detail per month</li>
+            <li>✅ Priority booking</li>
+            <li>✅ Free add‑on: tire shine</li>
+            <li>✅ Perfect for maintaining resale value</li>
+          </ul>
+          <a href="#contact" class="mt-6 bg-white hover:bg-slate-100 text-slate-950 text-center py-3 rounded-xl font-semibold">Subscribe</a>
+        </div>
+      </div>
+          <ul class="mt-5 text-sm grid gap-2">
+            <li>✅ Hand wash + dry</li>
+            <li>✅ Wheels & tires</li>
+            <li>✅ Windows</li>
+            <li>✅ Spray sealant for gloss</li>
+          </ul>
+          <a href="#contact" class="mt-6 bg-slate-950 hover:bg-slate-800 text-white text-center py-3 rounded-xl font-semibold">Book Exterior</a>
+        </div>
+
+        <div class="bg-brand-500 text-white rounded-3xl p-7 shadow-soft flex flex-col relative">
+          <div class="absolute -top-3 right-6 bg-white text-slate-950 text-xs font-bold px-3 py-1 rounded-full">Most popular</div>
+          <h3 class="text-xl font-bold">Full Detail</h3>
+          <p class="text-sm text-white/80 mt-1">Inside-out reset.</p>
+          <div class="mt-5 text-4xl font-extrabold">$150<span class="text-base font-semibold text-white/80">+</span></div>
+          <ul class="mt-5 text-sm grid gap-2">
+            <li>✅ Interior Deep Clean</li>
+            <li>✅ Exterior Wash</li>
+            <li>✅ Trim dressing</li>
+            <li>✅ 3–4 hour service</li>
+          </ul>
+          <a href="#contact" class="mt-6 bg-white hover:bg-slate-100 text-slate-950 text-center py-3 rounded-xl font-semibold">Book Full Detail</a>
+        </div>
+
+        <div class="bg-white text-slate-950 rounded-3xl p-7 shadow-soft flex flex-col">
+          <h3 class="text-xl font-bold">Interior Deep Clean</h3>
+          <p class="text-sm text-slate-600 mt-1">Stains, crumbs, odors—gone.</p>
+          <div class="mt-5 text-4xl font-extrabold">$120<span class="text-base font-semibold text-slate-600">+</span></div>
+          <ul class="mt-5 text-sm grid gap-2">
+            <li>✅ Seats + carpets shampooed</li>
+            <li>✅ Steam sanitize</li>
+            <li>✅ Leather condition</li>
+            <li>✅ Odor neutralize</li>
+          </ul>
+          <a href="#contact" class="mt-6 bg-slate-950 hover:bg-slate-800 text-white text-center py-3 rounded-xl font-semibold">Book Interior</a>
+        </div>
+      </div>
+
+      <div class="mt-6 grid md:grid-cols-2 gap-6">
+        <div class="bg-white/5 border border-white/10 rounded-3xl p-6">
+          <div class="flex items-center justify-between">
+            <h4 class="font-semibold text-lg">Paint Correction</h4>
+            <span class="font-bold text-brand-200">from $250</span>
+          </div>
+          <p class="text-sm text-slate-300 mt-2">1–2 stage polishing to remove swirls and oxidation.</p>
+        </div>
+        <div class="bg-white/5 border border-white/10 rounded-3xl p-6">
+          <div class="flex items-center justify-between">
+            <h4 class="font-semibold text-lg">Ceramic Coating</h4>
+            <span class="font-bold text-brand-200">from $600</span>
+          </div>
+          <p class="text-sm text-slate-300 mt-2">Includes correction and coating application.</p>
+        </div>
+      </div>
+
+      <p class="text-center text-xs text-slate-400 mt-6">*Prices shown for sedans. SUVs/Trucks may be higher depending on size/condition.</p>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section id="gallery" class="max-w-6xl mx-auto px-4 py-16">
+    <div class="flex items-end justify-between gap-6 flex-wrap">
+      <div>
+        <h2 class="text-3xl font-bold">Recent work</h2>
+        <p class="text-slate-300 mt-2">Before & afters speak louder than ads.</p>
+      </div>
+      <div class="text-sm text-slate-400">Replace these with your photos.</div>
+    </div>
+
+    <div class="mt-8 grid sm:grid-cols-2 md:grid-cols-3 gap-4">
+      <img class="rounded-2xl h-56 w-full object-cover" alt="After detail 1" src="/mnt/data/9c8ae11a-9a23-4fc1-8b6d-4cb04169ee26.png" />
+      <img class="rounded-2xl h-56 w-full object-cover" alt="After detail 2" src="/mnt/data/349a2f9a-5560-4ac9-9967-f5d648dc98a0.png" />
+      <img class="rounded-2xl h-56 w-full object-cover" alt="After detail 3" src="/mnt/data/ddca9640-a619-4cf5-8c65-8769445e6582.png" />
+      <img class="rounded-2xl h-56 w-full object-cover" alt="After detail 4" src="/mnt/data/1bb8675c-6f0f-42fd-ae98-58b817cd8388.png" />
+      <img class="rounded-2xl h-56 w-full object-cover" alt="After detail 5" src="/mnt/data/42313943-37dc-43e6-aac6-53630260fd98.png" />
+      <img class="rounded-2xl h-56 w-full object-cover" alt="After detail 6" src="/mnt/data/4ea20ee1-2777-47d4-896e-d25ec6626b1e.png" />
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <section id="reviews" class="bg-slate-900/40 border-y border-white/5">
+    <div class="max-w-6xl mx-auto px-4 py-16">
+      <div class="text-center max-w-2xl mx-auto">
+        <h2 class="text-3xl font-bold">Customers love us</h2>
+        <p class="text-slate-300 mt-2">Swap these for real reviews from Google or Facebook.</p>
+      </div>
+
+      <div class="mt-10 grid md:grid-cols-3 gap-5">
+        <figure class="bg-white/5 border border-white/10 rounded-3xl p-6">
+          <div class="text-brand-200">★★★★★</div>
+          <blockquote class="mt-3 text-slate-100">“Car looked better than when I bought it. Super professional and on time.”</blockquote>
+          <figcaption class="mt-4 text-sm text-slate-400">— Alex P., Marietta</figcaption>
+        </figure>
+        <figure class="bg-white/5 border border-white/10 rounded-3xl p-6">
+          <div class="text-brand-200">★★★★★</div>
+          <blockquote class="mt-3 text-slate-100">“Got all the dog hair out of my seats. Worth every penny.”</blockquote>
+          <figcaption class="mt-4 text-sm text-slate-400">— Jordan K., Atlanta</figcaption>
+        </figure>
+        <figure class="bg-white/5 border border-white/10 rounded-3xl p-6">
+          <div class="text-brand-200">★★★★★</div>
+          <blockquote class="mt-3 text-slate-100">“Fast response, fair price, insane results.”</blockquote>
+          <figcaption class="mt-4 text-sm text-slate-400">— Mia S., Kennesaw</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="max-w-6xl mx-auto px-4 py-16">
+    <div class="text-center max-w-2xl mx-auto">
+      <h2 class="text-3xl font-bold">FAQ</h2>
+      <p class="text-slate-300 mt-2">Quick answers to common questions.</p>
+    </div>
+    <div class="mt-8 grid md:grid-cols-2 gap-4">
+      <details class="bg-white/5 border border-white/10 rounded-2xl p-5 open:bg-white/10">
+        <summary class="cursor-pointer font-semibold">Do you come to me?</summary>
+        <p class="mt-2 text-sm text-slate-300">Yes—100% mobile. We just need access to your vehicle and a safe place to work.</p>
+      </details>
+      <details class="bg-white/5 border border-white/10 rounded-2xl p-5">
+        <summary class="cursor-pointer font-semibold">Do you need water or power?</summary>
+        <p class="mt-2 text-sm text-slate-300">We bring our own. If available, we may use your outlet to reduce setup time.</p>
+      </details>
+      <details class="bg-white/5 border border-white/10 rounded-2xl p-5">
+        <summary class="cursor-pointer font-semibold">How long does a detail take?</summary>
+        <p class="mt-2 text-sm text-slate-300">Exterior: 45–90 min. Interior deep clean: 2–3 hrs. Full detail: 3–4 hrs.</p>
+      </details>
+      <details class="bg-white/5 border border-white/10 rounded-2xl p-5">
+        <summary class="cursor-pointer font-semibold">What forms of payment do you accept?</summary>
+        <p class="mt-2 text-sm text-slate-300">Cash, Zelle, CashApp, and cards (with a small processing fee).</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="max-w-6xl mx-auto px-4 pb-16">
+    <div class="grid md:grid-cols-2 gap-8 items-start">
+      <div class="bg-white text-slate-950 rounded-3xl p-7 shadow-soft">
+        <h2 class="text-2xl font-bold">Book your detail</h2>
+        <p class="text-sm text-slate-600 mt-1">Tell us what you need. We’ll reply fast.</p>
+
+        <form id="contactForm" class="mt-5 grid gap-3">
+          <div class="grid md:grid-cols-2 gap-3">
+            <input required name="name" placeholder="Your name" class="border rounded-xl p-3" />
+            <input required name="phone" placeholder="Phone number" class="border rounded-xl p-3" />
+          </div>
+          <input required type="email" name="email" placeholder="Email" class="border rounded-xl p-3" />
+          <div class="grid md:grid-cols-2 gap-3">
+            <input name="vehicle" placeholder="Vehicle (ex: 2018 Camry)" class="border rounded-xl p-3" />
+            <input name="location" placeholder="City / ZIP" class="border rounded-xl p-3" />
+          </div>
+          <select required name="service" class="border rounded-xl p-3">
+            <option value="">Select a service</option>
+            <option>Exterior Wash</option>
+            <option>Interior Deep Clean</option>
+            <option>Full Detail</option>
+            <option>Paint Correction</option>
+            <option>Ceramic Coating</option>
+          </select>
+          <textarea required name="details" rows="4" placeholder="Describe the condition (stains, pet hair, etc.)" class="border rounded-xl p-3"></textarea>
+
+          <button class="bg-slate-950 hover:bg-slate-800 text-white px-5 py-3 rounded-xl font-semibold">Request booking</button>
+          <p id="contactMsg" class="text-xs text-slate-600"></p>
+        </form>
+      </div>
+
+      <div class="grid gap-4">
+        <div class="bg-white/5 border border-white/10 rounded-3xl p-6">
+          <h3 class="font-semibold text-lg">Service area</h3>
+          <p class="text-sm text-slate-300 mt-2">Atlanta metro and nearby cities. Ask if you’re outside the area—we’ll try to make it work.</p>
+        </div>
+
+        <div class="bg-white/5 border border-white/10 rounded-3xl p-6">
+          <h3 class="font-semibold text-lg">Contact</h3>
+          <ul class="text-sm text-slate-200 mt-3 grid gap-2">
+            <li>📞 <a class="underline hover:text-white" href="tel:+17708997690">(770) 899‑7690</a></li>
+            <li>📩 <a class="underline hover:text-white" href="mailto:rm.detailing@gmail.com">rm.detailing@gmail.com</a></li>
+            <li>📍 Atlanta, GA</li>
+          </ul>
+        </div>
+
+        <div class="bg-white/5 border border-white/10 rounded-3xl p-6">
+          <h3 class="font-semibold text-lg">Hours</h3>
+          <p class="text-sm text-slate-300 mt-2">Mon–Sat: 9am–7pm • Sun: 12pm–5pm</p>
+        </div>
+
+        <div class="bg-white/5 border border-white/10 rounded-3xl p-6">
+          <h3 class="font-semibold text-lg">Follow</h3>
+          <div class="mt-3 flex gap-3">
+            <a href="#" class="bg-white/10 hover:bg-white/20 px-4 py-2 rounded-xl text-sm">Instagram</a>
+            <a href="#" class="bg-white/10 hover:bg-white/20 px-4 py-2 rounded-xl text-sm">TikTok</a>
+            <a href="#" class="bg-white/10 hover:bg-white/20 px-4 py-2 rounded-xl text-sm">Facebook</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/10 bg-slate-950">
+    <div class="max-w-6xl mx-auto px-4 py-8 flex flex-col md:flex-row justify-between items-center gap-3">
+      <p class="text-sm text-slate-400">© <span id="year"></span> R&M Detailing. All rights reserved.</p>
+      <div class="text-sm text-slate-400 flex gap-4">
+        <a class="hover:text-white" href="#services">Services</a>
+        <a class="hover:text-white" href="#pricing">Pricing</a>
+        <a class="hover:text-white" href="#contact">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Mobile nav toggle
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuBtn?.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+    mobileMenu?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+
+    // Estimate form (demo: no backend)
+    const estimateForm = document.getElementById('estimateForm');
+    const estimateMsg = document.getElementById('estimateMsg');
+    estimateForm?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(estimateForm).entries());
+      estimateMsg.textContent = `Thanks! We’ll text an estimate for a ${data.vehicle} (${data.package}) to ${data.phone}.`;
+      estimateForm.reset();
+    });
+
+    // Contact form (demo: no backend)
+    const contactForm = document.getElementById('contactForm');
+    const contactMsg = document.getElementById('contactMsg');
+    contactForm?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(contactForm).entries());
+      contactMsg.textContent = `Got it, ${data.name}! We’ll reach out shortly to confirm your booking.`;
+      contactForm.reset();
+    });
+  </script>
+</body>
+</html>
